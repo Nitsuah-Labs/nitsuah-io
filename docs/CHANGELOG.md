@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Added:** `.github/workflows/risk-guard.yml` adopts the shared risk guard (`nitsuah/.github@b5fab82`, `pull_request_target`): a pull request fails when non-docs files change without a CHANGELOG line (unless labelled `no-changelog`), or when a `risk:high` change has no owner-added `risk-ack` (#641).
+
 ### Changed
 
 - **Changed:** `repo-health` workflow pins the shared kit to `nitsuah/.github@a0df883` (kit lockfile: msgpack 1.2.4, urllib3 2.8.0, certifi 2026.10.23), clearing the Python rows in the repo-health advisory issue (#611).

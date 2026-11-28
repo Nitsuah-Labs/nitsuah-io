@@ -1,0 +1,35 @@
+# From nitsuah/.github repo-health/templates/risk-guard.yml. Rules:
+# https://github.com/nitsuah/.github/blob/main/imps/STANDARD.md (Risk controls).
+#
+# The trusted Actions guard always runs. The App-backed check is opt-in: set the
+# RISK_GUARD_APP_CLIENT_ID variable and RISK_GUARD_APP_PRIVATE_KEY secret first
+# (imps/RISK-GUARD.md). Keep both pins on the same kit commit.
+name: Risk guard
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  guard:
+    name: Trusted guard
+    uses: nitsuah/.github/.github/workflows/risk-guard.yml@b5fab825efa0454c5fa97a343bcc2c66ab902bfa # main
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      # This repo is owned by an organization; without this no risk-ack counts.
+      owners: nitsuah
+
+  app:
+    name: App-backed guard (opt-in)
+    if: vars.RISK_GUARD_APP_CLIENT_ID != ''
+    uses: nitsuah/.github/.github/workflows/risk-guard-app.yml@b5fab825efa0454c5fa97a343bcc2c66ab902bfa # main
+    with:
+      app_client_id: ${{ vars.RISK_GUARD_APP_CLIENT_ID }}
+    secrets:
+      RISK_GUARD_APP_PRIVATE_KEY: ${{ secrets.RISK_GUARD_APP_PRIVATE_KEY }}
