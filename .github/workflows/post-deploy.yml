@@ -1,0 +1,52 @@
+name: Post-deploy checks
+
+# Runs the Pages checks (tests/pages) against the live site after a production
+# deploy. Cloudflare Pages reports through a check run, not a GitHub
+# deployment, so there is no deployment_status event to listen for.
+# check_run workflows always load from the default branch.
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: post-deploy
+  cancel-in-progress: false
+
+jobs:
+  live-site:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+       github.event.check_run.name == 'Cloudflare Pages' &&
+       github.event.check_run.conclusion == 'success' &&
+       github.event.check_run.check_suite.head_branch == 'main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      # The default branch, never a ref taken from the event.
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js (.nvmrc)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Check the live site
+        run: npm run test:pages
+        env:
+          BASE_URL: https://nitsuah.io

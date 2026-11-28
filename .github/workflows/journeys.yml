@@ -20,6 +20,8 @@ on:
       - 'tests/journeys/**'
       - 'tests/visual/fixture.js'
       - 'config/playwright.journeys.config.ts'
+      - 'config/pages-server.ts'
+      - 'next.config.js'
       - '.github/workflows/journeys.yml'
 
 permissions: {}

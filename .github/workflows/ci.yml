@@ -103,6 +103,38 @@ jobs:
           # the primary (.nvmrc) leg's build.
           include-hidden-files: true
 
+  # Production is the STATIC_EXPORT=1 build served by Cloudflare Pages, which
+  # the `next build` + `npm start` jobs never exercise. Build that artifact and
+  # check it behind wrangler, which applies public/_headers and _redirects.
+  static-export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Use Node.js (.nvmrc)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npx next build
+        env:
+          STATIC_EXPORT: 1
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Check the export as Pages serves it
+        run: npm run test:pages
+
   lighthouse-check:
     runs-on: ubuntu-latest
     needs: build-and-test
