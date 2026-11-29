@@ -3,6 +3,30 @@
 // is the normal Next.js server build used by CI, e2e tests and `next start`.
 const isStaticExport = process.env.STATIC_EXPORT === "1";
 
+// Cloudflare Pages runs `next build` directly, so the Content-Security-Policy
+// step hooks the build process itself. out/ is complete only once the main
+// `next build` process exits; its workers load this file too and are skipped.
+const isMainBuild =
+  /[\\/]next(?:[\\/]dist[\\/]bin[\\/]next(?:\.js)?)?$/.test(
+    process.argv[1] || "",
+  ) && process.argv[2] === "build";
+
+if (isStaticExport && isMainBuild && !global.__cspHookRegistered) {
+  global.__cspHookRegistered = true;
+  process.once("exit", (code) => {
+    if (code !== 0) return;
+    try {
+      const { injectDirectory } = require("./scripts/inject-csp");
+      const count = injectDirectory(require("path").join(__dirname, "out"));
+      console.log(`Content-Security-Policy added to ${count} exported pages`);
+    } catch (error) {
+      // Never publish pages without their policy.
+      console.error(`Content-Security-Policy step failed: ${error.message}`);
+      process.exitCode = 1;
+    }
+  });
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Optimize compilation

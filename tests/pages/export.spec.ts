@@ -75,9 +75,70 @@ test.describe("served by Pages", () => {
       expect(headers["x-content-type-options"], path).toContain("nosniff");
       expect(headers["x-frame-options"], path).toContain("DENY");
     }
-    // public/_headers scopes the CSP to static assets and the free tools.
-    const tools = (await request.get("/tools/")).headers();
-    expect(tools["content-security-policy"]).toContain("default-src 'self'");
+    // Directives that <meta> cannot set come from public/_headers.
+    for (const path of ["/", "/resume", "/tools"]) {
+      const headers = (await request.get(path)).headers();
+      expect(headers["content-security-policy"], path).toContain(
+        "frame-ancestors 'none'",
+      );
+    }
+  });
+
+  test("every page restricts scripts to self and its own hashes", async ({
+    request,
+  }) => {
+    const paths = [...(await sitemapPaths(request)), "/tools", "/tools/"];
+    for (const path of paths) {
+      const html = await (await request.get(path)).text();
+      const policy = html.match(
+        /<meta http-equiv="Content-Security-Policy" content="([^"]*)"/,
+      )?.[1];
+      expect(policy, `${path} should carry a policy`).toBeTruthy();
+      const scripts = policy!.split("; ")[0];
+      expect(scripts, path).toMatch(/^script-src 'self' /);
+      expect(scripts, path).not.toMatch(/'unsafe-(inline|eval|hashes)'/);
+    }
+  });
+
+  test("an injected inline script does not run", async ({ page }) => {
+    await page.goto("/about");
+    const ran = await page.evaluate(() => {
+      const script = document.createElement("script");
+      script.textContent = "window.__injected = true";
+      document.body.appendChild(script);
+      return "__injected" in window;
+    });
+    expect(ran).toBe(false);
+  });
+
+  test("pages load without blocking their own scripts", async ({ page }) => {
+    await page.addInitScript(() => {
+      const seen: string[] = [];
+      Object.assign(window, { __violations: seen });
+      document.addEventListener("securitypolicyviolation", (event) =>
+        seen.push(`${event.violatedDirective} ${event.blockedURI}`),
+      );
+    });
+    for (const path of [
+      "/",
+      "/about",
+      "/resume",
+      "/projects",
+      "/3d",
+      "/labs/mint",
+      "/profile",
+      "/tools/word-counter",
+      "/no-such-page-for-ci",
+    ]) {
+      await page.goto(path, { waitUntil: "load" });
+      await page.waitForTimeout(1500);
+      expect(
+        await page.evaluate(
+          () => (window as unknown as { __violations: string[] }).__violations,
+        ),
+        path,
+      ).toEqual([]);
+    }
   });
 
   test("hashed build assets are cached as immutable", async ({ request }) => {
