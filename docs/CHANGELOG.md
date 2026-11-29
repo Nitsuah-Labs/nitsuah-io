@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Added:** `.github/workflows/risk-guard.yml` adopts the shared risk guard (`nitsuah/.github@b5fab82`, `pull_request_target`): a pull request fails when non-docs files change without a CHANGELOG line (unless labelled `no-changelog`), or when a `risk:high` change has no owner-added `risk-ack` (#641).
+
 ### Changed
 
 - **Added:** CI now checks the artifact production serves (#629). A `static-export` job builds with `STATIC_EXPORT=1` and runs `tests/pages` against `wrangler pages dev out`: sitemap URLs, the real 404, the `/clients` redirect, security and cache headers, header nav by role, every blog post, `/resume` against `src/data/resume.json`, the signed-out Labs message and `/tools`. `post-deploy.yml` runs the same suite against https://nitsuah.io after Cloudflare Pages reports a successful `main` deploy (it posts a check run, not a `deployment_status`), plus the `www` 301. Journeys now build and serve the static export too; all 8 passed against it with their existing baselines.
