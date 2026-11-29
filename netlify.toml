@@ -5,9 +5,11 @@
 
 [build]
   command = "next build"
-  publish = ".next"
+  publish = "out"
   
 [build.environment]
+  # The rollback serves the same static export as Cloudflare Pages.
+  STATIC_EXPORT = "1"
   # Must match .nvmrc exactly - enforced by `npm run check:node-lockstep`.
   # A NODE_VERSION set in the Netlify UI would override this; keep it unset there.
   NODE_VERSION = "26.13.1"
@@ -39,22 +41,9 @@
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-    # Content Security Policy - strict XSS protection
-    Content-Security-Policy = """
-      default-src 'self'; \
-      script-src 'self' 'unsafe-eval' 'unsafe-inline' https://prod.spline.design https://challenges.cloudflare.com https://static.cloudflareinsights.com; \
-      style-src 'self' 'unsafe-inline'; \
-      img-src 'self' data: https: blob:; \
-      font-src 'self' data:; \
-      connect-src 'self' https://cloudflareinsights.com https://prod.spline.design https://*.spline.design https://*.walletconnect.com https://*.walletconnect.org https://*.web3modal.org wss://*.walletconnect.com wss://*.walletconnect.org wss://*.cx.metamask.io https://*.cx.metamask.io https://*.infura.io https://*.alchemy.com https://*.maticvigil.com https://*.polygonscan.com https://*.etherscan.io; \
-      frame-src 'self' https://challenges.cloudflare.com; \
-      worker-src 'self' blob:; \
-      object-src 'none'; \
-      base-uri 'self'; \
-      form-action 'self'; \
-      frame-ancestors 'none'; \
-      upgrade-insecure-requests
-    """
+    # Script rules live in the <meta> CSP the static export build adds to each
+    # page (scripts/inject-csp.js); see public/_headers.
+    Content-Security-Policy = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
 
 # Cache static assets
 [[headers]]

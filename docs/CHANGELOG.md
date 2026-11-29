@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Security:** every exported page now carries a Content-Security-Policy that allows only same-origin scripts, listed script hosts and the hashes of its own inline scripts, with no `'unsafe-inline'` or `'unsafe-eval'` (`scripts/inject-csp.js`, run by the static export build). `public/_headers` and the rollback `netlify.toml` match.
+- **Security:** CI no longer passes API keys to a build step; `src/generated.ts` is committed and is regenerated locally with `npm run wagmi`.
+
 ### Added
 
 - **Added:** `.github/workflows/risk-guard.yml` adopts the shared risk guard (`nitsuah/.github@b5fab82`, `pull_request_target`): a pull request fails when non-docs files change without a CHANGELOG line (unless labelled `no-changelog`), or when a `risk:high` change has no owner-added `risk-ack` (#641).
