@@ -25,3 +25,4 @@
 
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+  Content-Security-Policy: default-src 'none'; script-src 'self'
