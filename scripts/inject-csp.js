@@ -33,8 +33,9 @@ const TOOLS_DIRECTIVES = [
 
 // Comments and scripts are matched in one left-to-right pass, so a <script>
 // inside a comment is skipped and a "<!--" inside a script stays part of it.
+// As in browsers, a comment may end "--!>" and an end tag may carry junk.
 const COMMENT_OR_SCRIPT =
-  /<!--[\s\S]*?-->|<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+  /<!--[\s\S]*?--!?>|<script\b([^>]*)>([\s\S]*?)<\/script(?=[\s/>])[^>]*>/gi;
 const ATTRIBUTE = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
 const EXECUTABLE_TYPES = new Set([
   "",

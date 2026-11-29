@@ -45,6 +45,15 @@ describe("inline script hashes", () => {
     ]);
   });
 
+  it("ends scripts and comments where a browser does", () => {
+    const html =
+      '<!-- a --!><script>a()</script\t\n bar><script>b("</scripts>")</script/>';
+    expect(inlineScriptHashes(html)).toEqual([
+      hash("a()"),
+      hash('b("</scripts>")'),
+    ]);
+  });
+
   it("hashes text with the newlines the browser sees", () => {
     expect(inlineScriptHashes("<script>a()\r\nb()</script>")).toEqual([
       hash("a()\nb()"),
