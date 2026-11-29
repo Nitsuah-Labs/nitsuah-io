@@ -72,10 +72,13 @@ describe("policy", () => {
     }
   });
 
-  it("closes the free tools to other origins", () => {
+  it("closes the free tools to all but the edge analytics beacon", () => {
     const policy = buildPolicy(page(""), { isTool: true });
     expect(policy).toContain("default-src 'self'");
-    expect(policy).not.toContain("https://");
+    expect(policy.match(/https:\/\/[^\s;]+/g)).toEqual([
+      "https://static.cloudflareinsights.com",
+      "https://cloudflareinsights.com",
+    ]);
   });
 
   it("goes after the charset and before any script", () => {

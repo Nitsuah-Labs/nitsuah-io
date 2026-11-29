@@ -9,10 +9,14 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
+// Cloudflare injects its Web Analytics beacon into pages at the edge, so it is
+// never in the export.
+const ANALYTICS_SCRIPT_HOST = "https://static.cloudflareinsights.com";
+
 const SCRIPT_HOSTS = [
   "https://prod.spline.design",
   "https://challenges.cloudflare.com",
-  "https://static.cloudflareinsights.com",
+  ANALYTICS_SCRIPT_HOST,
 ];
 
 // Applied to every page. App pages reach wallet and RPC hosts that are not
@@ -23,9 +27,11 @@ const BASE_DIRECTIVES = [
   "worker-src 'self' blob:",
 ];
 
-// The free tools are self-contained and upload nothing, so they can be closed.
+// The free tools are self-contained, so apart from the edge analytics beacon
+// they can be closed to other origins.
 const TOOLS_DIRECTIVES = [
   "default-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "form-action 'self'",
@@ -76,7 +82,7 @@ function buildPolicy(html, { isTool = false } = {}) {
     // WebAssembly (the Spline runtime) without allowing eval().
     "'wasm-unsafe-eval'",
     ...inlineScriptHashes(html),
-    ...(isTool ? [] : SCRIPT_HOSTS),
+    ...(isTool ? [ANALYTICS_SCRIPT_HOST] : SCRIPT_HOSTS),
   ].join(" ");
   return [
     scriptSrc,
