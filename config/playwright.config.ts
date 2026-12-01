@@ -23,7 +23,8 @@ export default defineConfig({
 
   // Screenshot suite (tests/visual) and nightly journeys (tests/journeys) have
   // their own configs and Docker-drawn baselines; keep them out of the PR run.
-  testIgnore: ["**/journeys/**", "**/visual/**"],
+  // tests/pages runs only under playwright.pages.config.ts (static export + _headers)
+  testIgnore: ["**/journeys/**", "**/visual/**", "**/pages/**"],
 
   // Global setup to clean WalletConnect state
   globalSetup: require.resolve("../tests/global-setup"),
