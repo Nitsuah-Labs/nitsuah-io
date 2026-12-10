@@ -68,6 +68,13 @@ updates:
       - 'docker'
     ignore:
       - dependency-name: 'mcr.microsoft.com/playwright'
+      # Minor/patch node image bumps can't pass check-node-lockstep alone
+      # (.nvmrc is the source of truth, see above), so skip them until
+      # .nvmrc moves. Major bumps still open as an upgrade signal.
+      - dependency-name: 'node'
+        update-types:
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
     commit-message:
       prefix: 'chore(docker)'
 
