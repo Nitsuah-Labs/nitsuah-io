@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Changed:** blog posts data moved from `scripts/generate-articles.js` into `scripts/blog-posts.js` as a separate module, with unit tests added (#684).
+
 ### Fixed
 
 - **Fixed:** the nightly journey run uses the Playwright v1.66.0 container so it matches `@playwright/test`; it failed before any test started on the old v1.65.1 image (#680; refs #675 #676 #677 #678 #679).
