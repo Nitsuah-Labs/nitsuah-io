@@ -543,6 +543,6 @@ jobs:
 
 One change in the central repo updates CI everywhere.`
   }
-]
+];
 
 module.exports = blogPosts;
