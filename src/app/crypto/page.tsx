@@ -9,49 +9,22 @@ import "../_components/_styles/global.css";
 import "../_components/_styles/SelectedProjects.css";
 
 import { cryptoProjects, getTagCategory } from "../../lib/data/crypto";
+import { sortFeaturedFirst, filterByTags, getAvailableTags } from "./tagFilter";
 
 const CryptoPage = () => {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
-  // Sort projects: featured first
-  const sortedProjects = useMemo(() => {
-    return [...cryptoProjects].sort((a, b) => {
-      if (a.featured && !b.featured) return -1;
-      if (!a.featured && b.featured) return 1;
-      return 0;
-    });
-  }, []);
+  const sortedProjects = useMemo(() => sortFeaturedFirst(cryptoProjects), []);
 
-  // Get available tags from all projects
-  const availableTags = useMemo(() => {
-    let projectsForTags = sortedProjects;
+  const availableTags = useMemo(
+    () => getAvailableTags(sortedProjects, selectedTags),
+    [sortedProjects, selectedTags],
+  );
 
-    // Filter by selected tags to show only relevant tags
-    if (selectedTags.length > 0) {
-      projectsForTags = projectsForTags.filter((project) =>
-        selectedTags.every((tag) => project.tags.includes(tag)),
-      );
-    }
-
-    const tagsSet = new Set<string>();
-    projectsForTags.forEach((project) => {
-      project.tags.forEach((tag) => tagsSet.add(tag));
-    });
-    return Array.from(tagsSet).sort();
-  }, [sortedProjects, selectedTags]);
-
-  // Filter projects by tags (AND logic)
-  const filteredProjects = useMemo(() => {
-    let filtered = sortedProjects;
-
-    if (selectedTags.length > 0) {
-      filtered = filtered.filter((project) =>
-        selectedTags.every((tag) => project.tags.includes(tag)),
-      );
-    }
-
-    return filtered;
-  }, [sortedProjects, selectedTags]);
+  const filteredProjects = useMemo(
+    () => filterByTags(sortedProjects, selectedTags),
+    [sortedProjects, selectedTags],
+  );
 
   const toggleTag = (tag: string) => {
     setSelectedTags((prev) =>

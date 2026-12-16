@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Refactor:** extracted tag-filter logic (`sortFeaturedFirst`, `filterByTags`, `getAvailableTags`) from `src/app/crypto/page.tsx` into `src/app/crypto/tagFilter.ts` with unit tests (#687)
 - **Changed:** blog posts data moved from `scripts/generate-articles.js` into `scripts/blog-posts.js` as a separate module, with unit tests added (#684).
 
 ### Fixed
