@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Refactor:** extracted tag-filter logic (`sortFeaturedFirst`, `filterByTags`, `getAvailableTags`) from `src/app/crypto/page.tsx` into `src/app/crypto/tagFilter.ts` with unit tests (#687)
+
 ### Fixed
 
 - **Fixed:** the free tool pages blocked the Cloudflare Web Analytics beacon that is injected at the edge, which failed the post-deploy check; their policy allows the beacon and its reporting endpoint again. `/sw.js` now has its own response policy.
