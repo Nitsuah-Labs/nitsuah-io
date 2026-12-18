@@ -1,18 +1,31 @@
 // Creative Portfolio Demo
 "use client";
-import { mockProjects } from "@/lib/data/demos/portfolio-data";
-import React, { useState } from "react";
+import { mockProjects, Project } from "@/lib/data/demos/portfolio-data";
+import React, { useState, useMemo } from "react";
 import "./_styles/portfolio.css";
-import ProjectGallery from "./portfolio/ProjectGallery";
-import ProjectModal from "./portfolio/ProjectModal";
+import { ProjectGallery } from "./portfolio/ProjectGallery";
+import { ProjectModal } from "./portfolio/ProjectModal";
+import { ProjectCard } from "./portfolio/ProjectCard";
+import { TagFilter } from "./portfolio/TagFilter";
 
 export const PortfolioDemo: React.FC = () => {
   const [currentView, setCurrentView] = useState<
     "gallery" | "about" | "contact"
   >("gallery");
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string | "all">("all");
 
   const projects = mockProjects;
+
+  const categories = useMemo(() => {
+    const cats = new Set(projects.map((p) => p.category));
+    return Array.from(cats).sort();
+  }, [projects]);
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "all") return projects;
+    return projects.filter((p) => p.category === activeCategory);
+  }, [projects, activeCategory]);
 
   return (
     <div
@@ -69,29 +82,27 @@ export const PortfolioDemo: React.FC = () => {
         {[
           { id: "gallery", label: "Gallery", icon: "🖼️" },
           { id: "about", label: "About", icon: "👤" },
-          { id: "contact", label: "Contact", icon: "✉️" },
+          { id: "contact", label: "Contact", icon: "📧" },
         ].map((item) => (
           <button
             key={item.id}
-            className="portfolio-nav-btn"
-            onClick={() => setCurrentView(item.id as any)}
+            onClick={() => {
+              setCurrentView(item.id as "gallery" | "about" | "contact");
+              setSelectedProject(null);
+            }}
             style={{
-              padding: "0.75rem 1.5rem",
-              background:
-                currentView === item.id
-                  ? "rgba(139, 92, 246, 0.3)"
-                  : "transparent",
+              padding: "0.5rem 1rem",
+              background: currentView === item.id ? "#8b5cf6" : "transparent",
               border:
                 currentView === item.id
                   ? "2px solid #8b5cf6"
                   : "2px solid rgba(139, 92, 246, 0.3)",
               color:
-                currentView === item.id
-                  ? "#8b5cf6"
-                  : "rgba(255, 255, 255, 0.7)",
+                currentView === item.id ? "#fff" : "rgba(255, 255, 255, 0.7)",
               borderRadius: "8px",
               cursor: "pointer",
               fontWeight: "600",
+              fontSize: "0.875rem",
               display: "flex",
               alignItems: "center",
               gap: "0.5rem",
@@ -102,6 +113,15 @@ export const PortfolioDemo: React.FC = () => {
           </button>
         ))}
       </nav>
+
+      {/* Tag Filter - only show in gallery view */}
+      {currentView === "gallery" && (
+        <TagFilter
+          categories={categories}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+        />
+      )}
 
       {/* Content */}
       <div
@@ -114,7 +134,7 @@ export const PortfolioDemo: React.FC = () => {
       >
         {currentView === "gallery" && selectedProject === null && (
           <ProjectGallery
-            projects={projects}
+            projects={filteredProjects}
             onSelectProject={setSelectedProject}
           />
         )}
@@ -167,9 +187,9 @@ export const PortfolioDemo: React.FC = () => {
                   textAlign: "center",
                 }}
               >
-                I'm a creative professional with over 8 years of experience in
-                photography, design, and branding. My work focuses on creating
-                memorable visual experiences that tell compelling stories.
+                I'm creative professional with over 8 years experience in
+                photography, design, branding. My work focuses on creating
+                memorable visual experiences tell compelling stories.
               </p>
 
               <div
@@ -177,26 +197,26 @@ export const PortfolioDemo: React.FC = () => {
                   display: "grid",
                   gridTemplateColumns: "repeat(3, 1fr)",
                   gap: "1rem",
-                  marginBottom: "1.5rem",
+                  marginBottom: "2rem",
                 }}
               >
                 {[
-                  { number: "50+", label: "Projects" },
-                  { number: "8", label: "Years" },
-                  { number: "30+", label: "Clients" },
+                  { number: "8+", label: "Years Experience" },
+                  { number: "150+", label: "Projects Delivered" },
+                  { number: "50+", label: "Happy Clients" },
                 ].map((stat, idx) => (
                   <div
                     key={idx}
                     style={{
-                      padding: "1rem",
-                      background: "rgba(139, 92, 246, 0.2)",
-                      borderRadius: "8px",
                       textAlign: "center",
+                      padding: "1rem",
+                      background: "rgba(139, 92, 246, 0.1)",
+                      borderRadius: "8px",
                     }}
                   >
                     <div
                       style={{
-                        fontSize: "2rem",
+                        fontSize: "2.5rem",
                         fontWeight: "700",
                         color: "#8b5cf6",
                         marginBottom: "0.25rem",
@@ -378,7 +398,7 @@ export const PortfolioDemo: React.FC = () => {
                 </label>
                 <textarea
                   rows={4}
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me about project..."
                   style={{
                     width: "100%",
                     padding: "0.75rem",
@@ -419,19 +439,8 @@ export const PortfolioDemo: React.FC = () => {
           </div>
         )}
       </div>
-
-      {/* Footer */}
-      <div
-        style={{
-          textAlign: "center",
-          padding: "1rem",
-          borderTop: "2px solid rgba(139, 92, 246, 0.3)",
-          color: "rgba(255, 255, 255, 0.6)",
-          fontSize: "0.875rem",
-        }}
-      >
-        © 2025 Creative Studio - Portfolio Demo
-      </div>
     </div>
   );
 };
+
+export default PortfolioDemo;
