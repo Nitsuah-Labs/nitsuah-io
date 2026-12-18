@@ -10,6 +10,7 @@ import "../_components/_styles/SelectedProjects.css";
 
 import { cryptoProjects } from "../../lib/data/crypto";
 import { sortFeaturedFirst, filterByTags, getAvailableTags } from "./tagFilter";
+import { CryptoTagFilter } from "./CryptoTagFilter";
 import { CryptoProjectCard } from "./CryptoProjectCard";
 
 const CryptoPage = () => {
