@@ -14,13 +14,14 @@ const config = {
     "^wagmi/codegen$": "<rootDir>/__mocks__/wagmi-codegen.js",
     "^viem(.*)$": "<rootDir>/__mocks__/viem.js",
     "^src/generated$": "<rootDir>/__mocks__/generated.js",
+    "\\.module\\.(css|less|scss|sass)$": "identity-obj-proxy",
+    "\\.(css|less|scss|sass)$": "identity-obj-proxy",
   },
   transform: {
     "^.+\\.(js|jsx|ts|tsx)$": ["babel-jest", { presets: ["next/babel"] }],
   },
   transformIgnorePatterns: [
     "^.+node_modules/(?!wagmi|viem).+$",
-    "^.+\\.module\\.(css|sass|scss)$",
   ],
   testPathIgnorePatterns: ["<rootDir>/node_modules/", "<rootDir>/.next/"],
 };
