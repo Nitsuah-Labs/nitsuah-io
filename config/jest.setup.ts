@@ -35,3 +35,4 @@ jest.mock("next/image", () => ({
 
 // Mock environment variables
 process.env.NEXT_PUBLIC_SITE_URL = "https://nitsuah.io";
+process.env.NEXT_PUBLIC_TEST_HELPERS = "1";
