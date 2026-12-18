@@ -29,7 +29,9 @@ jest.mock("next/image", () => ({
     // eslint-disable-next-line @typescript-eslint/no-var-requires, jsx-a11y/alt-text
     const React = require("react");
     // Create a mock image element without using JSX
-    return React.createElement("img", props);
+    // Filter out Next.js specific props that cause validation errors
+    const { unoptimized, fill, priority, sizes, quality, loader, placeholder, blurDataURL, ...imgProps } = props;
+    return React.createElement("img", imgProps);
   },
 }));
 
