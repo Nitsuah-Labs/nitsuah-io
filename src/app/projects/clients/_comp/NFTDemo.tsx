@@ -2,11 +2,12 @@
 "use client";
 import { mockNFTCollection } from "@/lib/data/demos/nft-data";
 import React, { useState } from "react";
+import { NetworkSwitcher } from "../../../_components/_web3/NetworkSwitcher";
 import { Account } from "../../../_components/_web3/Account";
 import { Connect } from "../../../_components/_web3/Connect";
 import { Connected } from "../../../_components/_web3/Connected";
 import { MintNFT } from "../../../_components/_web3/MintNFT";
-import { NetworkSwitcher } from "../../../_components/_web3/NetworkSwitcher";
+import { NFTWalletView } from "./NFTWalletView";
 
 interface NFTDemoProps {
   initialView?: "gallery" | "mint";
@@ -21,106 +22,7 @@ export const NFTDemo: React.FC<NFTDemoProps> = ({
   const nftCollection = mockNFTCollection;
 
   if (walletView) {
-    return (
-      <div
-        style={{
-          fontFamily: "system-ui, sans-serif",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        {/* Header */}
-        <div
-          style={{
-            background: "linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)",
-            padding: "1.5rem",
-            borderRadius: "8px 8px 0 0",
-            textAlign: "center",
-          }}
-        >
-          <h1
-            style={{
-              fontSize: "2rem",
-              fontWeight: "700",
-              color: "#fff",
-              margin: "0 0 0.5rem 0",
-            }}
-          >
-            🎨 NFT Platform - Web3 Interaction
-          </h1>
-          <button
-            onClick={() => setWalletView(false)}
-            style={{
-              padding: "0.5rem 1rem",
-              background: "rgba(255, 255, 255, 0.2)",
-              border: "1px solid rgba(255, 255, 255, 0.3)",
-              borderRadius: "6px",
-              color: "#fff",
-              cursor: "pointer",
-              fontSize: "0.875rem",
-              fontWeight: "600",
-            }}
-          >
-            ← Back to Gallery
-          </button>
-        </div>
-
-        <div
-          style={{
-            padding: "1.25rem",
-            flex: 1,
-            minHeight: 0,
-            overflowY: "auto",
-          }}
-        >
-          <div style={{ marginBottom: "1.5rem" }}>
-            <Connect />
-          </div>
-          <Connected>
-            <div
-              className="nft-wallet-grid"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "1.5rem",
-              }}
-            >
-              <div
-                style={{
-                  padding: "1rem",
-                  background: "rgba(139, 92, 246, 0.1)",
-                  border: "1px solid rgba(139, 92, 246, 0.3)",
-                  borderRadius: "8px",
-                }}
-              >
-                <Account />
-              </div>
-              <div
-                style={{
-                  padding: "1rem",
-                  background: "rgba(139, 92, 246, 0.1)",
-                  border: "1px solid rgba(139, 92, 246, 0.3)",
-                  borderRadius: "8px",
-                }}
-              >
-                <MintNFT />
-              </div>
-              <div
-                style={{
-                  padding: "1rem",
-                  background: "rgba(139, 92, 246, 0.1)",
-                  border: "1px solid rgba(139, 92, 246, 0.3)",
-                  borderRadius: "8px",
-                }}
-              >
-                <NetworkSwitcher />
-              </div>
-            </div>
-          </Connected>
-        </div>
-      </div>
-    );
+    return <NFTWalletView onClose={() => setWalletView(false)} />;
   }
 
   return (

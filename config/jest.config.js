@@ -25,9 +25,6 @@ const config = {
     "<rootDir>/.claude/",
   ],
   watchPathIgnorePatterns: ["<rootDir>/.claude/"],
-  transform: {
-    "^.+\\.(js|jsx|ts|tsx)$": ["babel-jest", { presets: ["next/babel"] }],
-  },
   transformIgnorePatterns: [
     "^.+node_modules/(?!wagmi|viem).+$",
     "^.+\\.module\\.(css|sass|scss)$",
