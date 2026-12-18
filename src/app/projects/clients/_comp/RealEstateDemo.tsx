@@ -4,6 +4,8 @@ import { mockProperties } from "@/lib/data/demos/realestate-data";
 import React, { useState } from "react";
 import { PropertyCard } from "./realestate/PropertyCard";
 import { PropertyDetail } from "./realestate/PropertyDetail";
+import { FilterBar } from "./realestate/FilterBar";
+import { PropertyList } from "./realestate/PropertyList";
 
 export const RealEstateDemo: React.FC = () => {
   const [currentView, setCurrentView] = useState<"listings" | "detail" | "map">(
@@ -65,6 +67,11 @@ export const RealEstateDemo: React.FC = () => {
 
     return true;
   });
+
+  const handlePropertyClick = (property: (typeof properties)[0]) => {
+    setSelectedProperty(property.id - 1);
+    setCurrentView("detail");
+  };
 
   return (
     <div
@@ -128,180 +135,18 @@ export const RealEstateDemo: React.FC = () => {
       </div>
 
       {/* Filter Bar */}
-      <div
-        style={{
-          padding: "1.5rem",
-          background: "rgba(16, 185, 129, 0.1)",
-          borderBottom: "2px solid rgba(16, 185, 129, 0.3)",
-        }}
-      >
-        {/* Search Bar */}
-        <div style={{ marginBottom: "1rem" }}>
-          <input
-            type="text"
-            placeholder="🔍 Search by location or property name..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "0.75rem 1rem",
-              background: "rgba(0, 0, 0, 0.3)",
-              border: "2px solid rgba(16, 185, 129, 0.3)",
-              borderRadius: "8px",
-              color: "#fff",
-              fontSize: "1rem",
-            }}
-          />
-        </div>
-
-        {/* Filters Row */}
-        <div
-          style={{
-            display: "flex",
-            gap: "1rem",
-            flexWrap: "wrap",
-            alignItems: "center",
-          }}
-        >
-          <div style={{ display: "flex", gap: "0.5rem" }}>
-            {[
-              { id: "all", label: "All" },
-              { id: "sale", label: "For Sale" },
-              { id: "rent", label: "For Rent" },
-            ].map((filter) => (
-              <button
-                key={filter.id}
-                onClick={() => setFilterType(filter.id as any)}
-                style={{
-                  padding: "0.5rem 1rem",
-                  background:
-                    filterType === filter.id
-                      ? "rgba(16, 185, 129, 0.3)"
-                      : "transparent",
-                  border:
-                    filterType === filter.id
-                      ? "2px solid #10b981"
-                      : "2px solid rgba(16, 185, 129, 0.3)",
-                  color:
-                    filterType === filter.id
-                      ? "#10b981"
-                      : "rgba(255, 255, 255, 0.7)",
-                  borderRadius: "6px",
-                  cursor: "pointer",
-                  fontWeight: "600",
-                  fontSize: "0.875rem",
-                }}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
-
-          <select
-            value={bedrooms}
-            onChange={(e) => setBedrooms(e.target.value as any)}
-            style={{
-              padding: "0.5rem 1rem",
-              background: "rgba(0, 0, 0, 0.3)",
-              border: "2px solid rgba(16, 185, 129, 0.3)",
-              borderRadius: "6px",
-              color: "#fff",
-              fontSize: "0.875rem",
-              fontWeight: "600",
-              cursor: "pointer",
-            }}
-          >
-            <option value="all">All Bedrooms</option>
-            <option value="1">1 Bed</option>
-            <option value="2">2 Beds</option>
-            <option value="3">3 Beds</option>
-            <option value="4+">4+ Beds</option>
-          </select>
-
-          <select
-            value={priceRange}
-            onChange={(e) => setPriceRange(e.target.value as any)}
-            style={{
-              padding: "0.5rem 1rem",
-              background: "rgba(0, 0, 0, 0.3)",
-              border: "2px solid rgba(16, 185, 129, 0.3)",
-              borderRadius: "6px",
-              color: "#fff",
-              fontSize: "0.875rem",
-              fontWeight: "600",
-              cursor: "pointer",
-            }}
-          >
-            <option value="all">All Prices</option>
-            <option value="low">
-              {filterType === "rent" ? "< $2,000/mo" : "< $500k"}
-            </option>
-            <option value="mid">
-              {filterType === "rent" ? "$2k-$3.5k/mo" : "$500k-$900k"}
-            </option>
-            <option value="high">
-              {filterType === "rent" ? "> $3,500/mo" : "> $900k"}
-            </option>
-          </select>
-
-          <div
-            style={{
-              marginLeft: "auto",
-              display: "flex",
-              gap: "0.5rem",
-              alignItems: "center",
-            }}
-          >
-            <span
-              style={{
-                color: "rgba(255, 255, 255, 0.7)",
-                fontSize: "0.875rem",
-                marginRight: "0.5rem",
-              }}
-            >
-              View:
-            </span>
-            <button
-              onClick={() => setLayoutView("grid")}
-              style={{
-                padding: "0.5rem 0.75rem",
-                background:
-                  layoutView === "grid"
-                    ? "rgba(16, 185, 129, 0.3)"
-                    : "transparent",
-                border:
-                  layoutView === "grid"
-                    ? "2px solid #10b981"
-                    : "2px solid rgba(16, 185, 129, 0.3)",
-                borderRadius: "6px",
-                cursor: "pointer",
-                fontSize: "1.25rem",
-              }}
-            >
-              ⊞
-            </button>
-            <button
-              onClick={() => setLayoutView("list")}
-              style={{
-                padding: "0.5rem 0.75rem",
-                background:
-                  layoutView === "list"
-                    ? "rgba(16, 185, 129, 0.3)"
-                    : "transparent",
-                border:
-                  layoutView === "list"
-                    ? "2px solid #10b981"
-                    : "2px solid rgba(16, 185, 129, 0.3)",
-                borderRadius: "6px",
-                cursor: "pointer",
-                fontSize: "1.25rem",
-              }}
-            >
-              ☰
-            </button>
-          </div>
-        </div>
-      </div>
+      <FilterBar
+        filterType={filterType}
+        setFilterType={setFilterType}
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        bedrooms={bedrooms}
+        setBedrooms={setBedrooms}
+        priceRange={priceRange}
+        setPriceRange={setPriceRange}
+        layoutView={layoutView}
+        setLayoutView={setLayoutView}
+      />
 
       {/* View Navigation Buttons */}
       <div
@@ -364,38 +209,11 @@ export const RealEstateDemo: React.FC = () => {
         }}
       >
         {currentView === "listings" && (
-          <>
-            <div
-              style={{
-                marginBottom: "1rem",
-                color: "rgba(255, 255, 255, 0.7)",
-              }}
-            >
-              Showing {filteredProperties.length} properties
-            </div>
-            <div
-              style={{
-                display: layoutView === "grid" ? "grid" : "flex",
-                gridTemplateColumns:
-                  layoutView === "grid"
-                    ? "repeat(auto-fill, minmax(280px, 1fr))"
-                    : undefined,
-                flexDirection: layoutView === "list" ? "column" : undefined,
-                gap: "1.5rem",
-              }}
-            >
-              {filteredProperties.map((property) => (
-                <PropertyCard
-                  key={property.id}
-                  property={property}
-                  onClick={() => {
-                    setSelectedProperty(property.id - 1);
-                    setCurrentView("detail");
-                  }}
-                />
-              ))}
-            </div>
-          </>
+          <PropertyList
+            properties={filteredProperties}
+            layoutView={layoutView}
+            onPropertyClick={handlePropertyClick}
+          />
         )}
 
         {currentView === "detail" && (
