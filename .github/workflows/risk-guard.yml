@@ -17,7 +17,7 @@ permissions:
 jobs:
   guard:
     name: Trusted guard
-    uses: nitsuah/.github/.github/workflows/risk-guard.yml@c055768d21eb00e4c66fb7bef5dcd1294850aebf # main
+    uses: nitsuah/.github/.github/workflows/risk-guard.yml@2f37e07336f455506213d96131cb84af9b7f8f47 # main
     permissions:
       contents: read
       pull-requests: read
@@ -28,7 +28,7 @@ jobs:
   app:
     name: App-backed guard (opt-in)
     if: vars.RISK_GUARD_APP_CLIENT_ID != ''
-    uses: nitsuah/.github/.github/workflows/risk-guard-app.yml@c055768d21eb00e4c66fb7bef5dcd1294850aebf # main
+    uses: nitsuah/.github/.github/workflows/risk-guard-app.yml@2f37e07336f455506213d96131cb84af9b7f8f47 # main
     with:
       app_client_id: ${{ vars.RISK_GUARD_APP_CLIENT_ID }}
     secrets:
