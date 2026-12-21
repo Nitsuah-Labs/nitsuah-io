@@ -1,5 +1,5 @@
 # Bugs
 
-> Generated from open `bot:journey` / `bot:review` issues in [Nitsuah-Labs/nitsuah-io](https://github.com/Nitsuah-Labs/nitsuah-io/issues). Don’t edit this file by hand: fix or close the issue. Updated 2026-12-20 by [the nightly journey run](https://github.com/Nitsuah-Labs/nitsuah-io/actions/runs/50625040623).
+> Generated from open `bot:journey` / `bot:review` issues in [Nitsuah-Labs/nitsuah-io](https://github.com/Nitsuah-Labs/nitsuah-io/issues). Don’t edit this file by hand: fix or close the issue. Updated 2026-12-21 by [the nightly journey run](https://github.com/Nitsuah-Labs/nitsuah-io/actions/runs/50835559170).
 
 No open bot issues. 🎉
