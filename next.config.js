@@ -53,6 +53,15 @@ const nextConfig = {
     ],
   },
 
+  // *.server.ts route handlers need a server, so the static export skips them.
+  pageExtensions: [
+    ...(isStaticExport ? [] : ["server.ts"]),
+    "js",
+    "jsx",
+    "ts",
+    "tsx",
+  ],
+
   // Enable React strict mode for better development
   reactStrictMode: true,
 
