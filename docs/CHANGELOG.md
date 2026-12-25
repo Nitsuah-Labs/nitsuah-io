@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Static export builds again with the chat route, and the test image matches Playwright 1.66.1 (#728).
+
 ### Added
 
 - **Added:** extracted `ProjectCard` and `TagFilter` components from `PortfolioDemo.tsx` into `src/app/projects/clients/_comp/portfolio/` with unit tests (#701)
