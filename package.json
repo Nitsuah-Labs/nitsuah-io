@@ -139,7 +139,7 @@
     "axios": "1.23.0",
     "source-map-js": "1.2.2",
     "@hono/node-server": "2.1.6",
-    "protobufjs": "7.6.5",
+    "protobufjs": "7.6.6",
     "brace-expansion": "5.0.12",
     "sharp": "$sharp",
     "zustand": "5.0.15",
@@ -160,6 +160,7 @@
     "@reown/appkit": {
       "semver": "^7.8.6"
     },
-    "es-toolkit": "1.54.0"
+    "es-toolkit": "1.54.0",
+    "parse5": "8.1.1"
   }
 }

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Dependencies: protobufjs 7.6.6, and parse5 8.1.1 for the test browser environment.
+
 - Dependencies: axios 1.23.0 and es-toolkit 1.54.0, held back until now by the wallet packages.
 
 ### Fixed
