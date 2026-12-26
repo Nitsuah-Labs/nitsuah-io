@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Dependencies: axios 1.23.0 and es-toolkit 1.54.0, held back until now by the wallet packages.
+
 ### Fixed
 
 - Static export builds again with the chat route, and the test image matches Playwright 1.66.1 (#728).
