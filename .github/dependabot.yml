@@ -2,6 +2,20 @@
 # https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
+
+multi-ecosystem-groups:
+  playwright:
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+    assignees:
+      - 'nitsuah'
+    labels:
+      - 'dependencies'
+    commit-message:
+      prefix: 'chore(deps)'
+
 updates:
   # Enable version updates for npm (JavaScript/TypeScript projects)
   # Includes both regular updates and security updates
@@ -19,41 +33,30 @@ updates:
     labels:
       - 'dependencies'
     groups:
-      # Keep Playwright's npm packages bumping together in one PR, at any
-      # semver level (not just minor/patch), so a bump never lands without
-      # its @playwright/test companion. Listed before minor-and-patch so it
-      # takes priority for these packages. The Docker image side of the
-      # lockstep (config/Dockerfile.test's mcr.microsoft.com/playwright tag)
-      # can't be grouped with an npm update by Dependabot, since groups don't
-      # span ecosystems — see the docker block below for how that's handled,
-      # and scripts/check-playwright-lockstep.js / CI for the guardrail that
-      # catches drift either way.
-      playwright:
-        patterns:
-          - '@playwright/*'
       minor-and-patch:
         applies-to: version-updates
         update-types:
           - 'minor'
           - 'patch'
+        # Updated by the multi-ecosystem 'playwright' entries below.
+        exclude-patterns:
+          - '@playwright/*'
+    ignore:
+      # Left to the 'playwright' multi-ecosystem group. update-types limits this
+      # to version updates.
+      - dependency-name: '@playwright/*'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
     commit-message:
       prefix: 'chore(deps)'
 
-  # Playwright's Docker test image (config/Dockerfile.test). Dependabot has
-  # no cross-ecosystem groups, so this can't be bundled into the npm
-  # "playwright" group above into a single PR. Instead, automatic bumps of
-  # the image tag are ignored here entirely: whoever bumps @playwright/test
-  # in the npm group must also bump `mcr.microsoft.com/playwright` in
-  # config/Dockerfile.test by hand, in the same PR. scripts/check-playwright-lockstep.js
-  # (wired into `npm run precheck:docker` and CI) fails the build if the two
-  # ever drift apart, so a one-sided bump can't merge silently.
-  #
-  # The node base images here (config/Dockerfile.unit, and the Node overlay
-  # stage in config/Dockerfile.test) are part of a stack-wide Node pin with
-  # .nvmrc as the source of truth. A Dependabot bump of either one will fail
-  # scripts/check-node-lockstep.js (CI + `npm test`) until .nvmrc,
-  # config/docker-compose.yml, the .husky hooks and netlify.toml's
-  # NODE_VERSION are bumped to the same exact version in the same PR.
+  # Node base images (config/Dockerfile.unit and the Node overlay stage in
+  # config/Dockerfile.test). .nvmrc is the source of truth, and
+  # scripts/check-node-lockstep.js fails a bump that does not move it too.
+  # The Playwright image in the same folder is left to the 'playwright'
+  # multi-ecosystem group below.
   - package-ecosystem: 'docker'
     directory: '/config'
     schedule:
@@ -67,7 +70,12 @@ updates:
       - 'dependencies'
       - 'docker'
     ignore:
-      - dependency-name: 'mcr.microsoft.com/playwright'
+      # Dependabot names mcr.microsoft.com/playwright 'playwright' (no host).
+      - dependency-name: 'playwright'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
       # Minor/patch node image bumps can't pass check-node-lockstep alone
       # (.nvmrc is the source of truth, see above), so skip them until
       # .nvmrc moves. Major bumps still open as an upgrade signal.
@@ -77,6 +85,21 @@ updates:
           - 'version-update:semver-patch'
     commit-message:
       prefix: 'chore(docker)'
+
+  # @playwright/test and the mcr.microsoft.com/playwright image must move in
+  # the same PR (scripts/check-playwright-lockstep.js), so both ecosystems
+  # feed one multi-ecosystem group.
+  - package-ecosystem: 'npm'
+    directory: '/'
+    patterns:
+      - '@playwright/*'
+    multi-ecosystem-group: 'playwright'
+
+  - package-ecosystem: 'docker'
+    directory: '/config'
+    patterns:
+      - 'playwright'
+    multi-ecosystem-group: 'playwright'
 
   # Enable version updates for GitHub Actions
   - package-ecosystem: 'github-actions'
