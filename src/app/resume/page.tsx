@@ -11,6 +11,9 @@ import {
   WorkExperience,
 } from "./_components";
 import "./resume.css";
+import "./resume-skills.css";
+import "./resume-print.css";
+import "./resume-responsive.css";
 
 // Import resume data directly - Next.js will bundle this at build time
 import resumeData from "../../data/resume.json";
