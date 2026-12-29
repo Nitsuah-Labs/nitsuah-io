@@ -14,6 +14,7 @@ import {
   TITLE_SUFFIX,
 } from "../lib/seo";
 import "../styles/theme.css";
+import ChatPanel from "./_components/_site/ChatPanel";
 import SkipLink from "./_components/SkipLink";
 import { Providers } from "./providers";
 import "./test-helpers.css";
@@ -245,6 +246,7 @@ export default function RootLayout({
             <SkipLink />
           </nav>
           {children}
+          <ChatPanel />
         </Providers>
         {process.env.NODE_ENV === "production" &&
           !process.env.NEXT_PUBLIC_TEST_HELPERS &&

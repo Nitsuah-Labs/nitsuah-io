@@ -17,18 +17,6 @@ Vigil (formerly Overseer) agents use this file to know which repos to pull conte
 
 ## Planned Integrations
 
-### bb-mcp — AI Chat Backend
-
-| Field            | Value                                                       |
-| ---------------- | ----------------------------------------------------------- |
-| Status           | Planned (Q2 2026)                                           |
-| Direction        | nitsuah-io → bb-mcp                                         |
-| Entry Point      | `/api/chat` server route in nitsuah-io                      |
-| Auth Model       | Server-side API key (env var `BB_MCP_API_KEY`); never client-exposed |
-| Data Contract    | JSON `{ role, content }` messages; streaming SSE response   |
-| Update Cadence   | Per visitor request                                         |
-| Task Ref         | TASKS.md P1 "Add AI chat widget via bb-mcp"                 |
-
 ### kryptos — Cipher Challenge Stats
 
 | Field            | Value                                                       |

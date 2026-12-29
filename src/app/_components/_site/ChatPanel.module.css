@@ -1,0 +1,138 @@
+/* Sits above the fixed footer. */
+.toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.5rem;
+  z-index: 1100;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+.panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 7.75rem;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 2rem));
+  height: min(32rem, calc(100dvh - 9rem));
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-lg);
+  animation: slide-in var(--transition-normal);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+
+.header,
+.form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem;
+}
+
+.header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.panel button,
+.panel input {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-elevated);
+  color: inherit;
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+}
+
+.panel button {
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggestion {
+  text-align: left;
+}
+
+.user,
+.assistant {
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+
+.user {
+  align-self: flex-end;
+  background: var(--color-accent-light);
+}
+
+.assistant {
+  align-self: flex-start;
+  background: var(--color-surface-elevated);
+}
+
+.assistant a {
+  color: var(--color-text-link);
+}
+
+.assistant pre {
+  overflow-x: auto;
+}
+
+.error {
+  margin: 0;
+  padding: 0 0.75rem;
+  color: var(--color-error);
+}
+
+@media print {
+  .toggle,
+  .panel {
+    display: none;
+  }
+}
