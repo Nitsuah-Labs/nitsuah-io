@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - "Ask about me" chat panel backed by a Cloudflare Pages Function and Workers AI, hidden until the `AI` and `CHAT_KV` bindings exist. Replaces the placeholder bb-mcp `/api/chat` route (#741).
 
+- Resume styles: `resume.css` split into base, skills, print and responsive files; the built CSS is unchanged (#659).
+
 - Dependabot: `@playwright/test` and the Playwright test image are set to update in one pull request (multi-ecosystem group, #664).
 
 - Dependencies: protobufjs 7.6.6, and parse5 8.1.1 for the test browser environment.
@@ -128,7 +130,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Patched high-severity `sharp` and `js-yaml` CVEs (#522).
-
 
 ## [0.3.0] - 2026-04-03
 
