@@ -66,3 +66,6 @@ next-env.d.ts
 
 # Promo render output (frames, mp4 masters, stills)
 promo/out/
+
+# wrangler pages dev local state
+.wrangler/
