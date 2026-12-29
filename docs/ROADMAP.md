@@ -24,10 +24,9 @@ Next Review: 2026-10-24
 - [ ] Add a local wallet testing path (mock provider, no live wallet required).
 - [ ] Upgrade to wagmi v4 / viem v3 when stable; update generated hooks.
 
-#### AI Integration (bb-mcp)
-- [ ] Add AI chat widget powered by bb-mcp for portfolio visitor Q&A.
-- [ ] Expose `/api/chat` route proxying bb-mcp; keep API key server-side only.
-- [ ] Add streaming response support and typing indicator.
+#### AI Chat (#741)
+- [ ] Turn on the chat panel: add the `AI` and `CHAT_KV` bindings in Cloudflare Pages (see [API.md](./API.md)).
+- [ ] Add streaming response support.
 
 #### Design Refresh
 - [ ] Bento grid layout for Projects and Skills sections.

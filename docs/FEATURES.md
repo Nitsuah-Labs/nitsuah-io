@@ -157,22 +157,19 @@ Proactive security measures with automated vulnerability scanning and best pract
 
 ### 🧠 AI/ML & Market Trends
 
-- **AI Chat Widget**: bb-mcp-powered portfolio Q&A with streaming and persistent toggle
 - **On-chain Resume**: EAS verifiable credentials page for wallet-based skill attestations
 - **Bento Grid Layout**: 2026 design trend for Projects and Skills
 - **Live Cross-Repo Widgets**: Real-time stats from kryptos, skyview analytics, and agent-board (formerly motor-pool)
 - **PWA & Offline Support**: Installable, offline-ready portfolio with push notifications
 - **Showcase Page**: User-submitted demos and real-world use cases
 
-### 🤖 AI Integration (bb-mcp)
+### 🤖 "Ask About Me" Chat
 
-Conversational AI layer powered by the bb-mcp sister repo for interactive portfolio engagement.
+Built on Cloudflare Workers AI; hidden until its bindings are configured (see [API.md](./API.md)).
 
-- **Portfolio Chat Widget**: Floating AI assistant answers visitor questions about projects, skills, and availability
-- **Streaming Responses**: Token-by-token streaming with typing indicator for perceived responsiveness
-- **Server-Side API Key**: `/api/chat` proxy keeps credentials off the client
-- **Context Injection**: System prompt includes project list, skills, and contact info for grounded answers
-- **Graceful Degradation**: Widget hides cleanly when bb-mcp is unavailable; no broken UI
+- **Chat Panel**: suggested questions, Markdown replies, clear button; the thread survives navigation
+- **Grounded Answers**: only public repo content, without contact details
+- **Limits**: per-visitor and daily caps, with a friendly message when resting
 
 ### 📊 Analytics (skyview)
 

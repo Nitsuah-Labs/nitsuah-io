@@ -8,7 +8,7 @@ The code-level surface of the site: what the server serves, how pages get their 
 
 ## Server routes
 
-The site runs as Next.js SSR on Netlify (Node version pinned in `.nvmrc`). There are **no `/api/*` routes yet**; `/api/chat` (bb-mcp) is planned in [ROADMAP.md](./ROADMAP.md).
+The site runs as Next.js SSR on Netlify (Node version pinned in `.nvmrc`). The one `/api/*` route is `/api/chat`, described below.
 
 | Route | Source | Behaviour |
 | --- | --- | --- |
@@ -25,6 +25,19 @@ Production (Cloudflare Pages) sets the Content-Security-Policy in two places:
 Long-lived cache headers are in `public/_headers` too. `netlify.toml` is the rollback config and builds the same static export.
 
 Covered by `src/__tests__/server-runtime.test.ts` (unit) and `tests/runtime.spec.ts` (against `next start`).
+
+## Chat endpoint (`/api/chat`)
+
+On Cloudflare Pages this is a Pages Function (`functions/api/chat.ts`, logic in `src/lib/chat/`). `GET` returns `{ "available": boolean }`; `POST` takes `{ "messages": [{ "role", "content" }] }` and returns `{ "reply" }` or `{ "error" }`. Server builds only answer `GET` with `available: false`. The model sees only repo content, with contact details left out.
+
+The chat button stays hidden until the Pages project has both bindings (dashboard: Settings, Bindings; redeploy afterwards):
+
+| Binding | Type | Required |
+| --- | --- | --- |
+| `AI` | Workers AI | yes |
+| `CHAT_KV` | KV namespace | yes, for the rate limits |
+
+Optional variables: `CHAT_MODEL` (default `@cf/meta/llama-3.1-8b-instruct-fp8-fast`, available on the Free plan) and `AI_GATEWAY_ID` (route through an AI Gateway to add its rate limit). Limits are in `LIMITS` in `src/lib/chat/handler.ts`: 500 characters a question, 6 messages of history, 400 output tokens, 10 questions an hour per visitor and 100 a day in total. The daily cap is about 4,000 of the account's 10,000 free Neurons. KV counts are approximate under bursts.
 
 ## Page metadata
 
