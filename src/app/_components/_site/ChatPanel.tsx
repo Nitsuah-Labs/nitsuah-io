@@ -34,6 +34,7 @@ export default function ChatPanel() {
   const [error, setError] = React.useState("");
   const input = React.useRef<HTMLInputElement>(null);
   const toggle = React.useRef<HTMLButtonElement>(null);
+  const log = React.useRef<HTMLDivElement>(null);
   // Bumped by "Clear" so a reply to a cleared thread is dropped.
   const thread = React.useRef(0);
 
@@ -69,6 +70,23 @@ export default function ChatPanel() {
   React.useEffect(() => {
     if (open) input.current?.focus();
   }, [open]);
+
+  // Keep the start of the newest message in view. Watching the DOM also covers
+  // replies whose Markdown renders after the lazy chunk loads.
+  React.useEffect(() => {
+    const el = log.current;
+    if (!open || !el) return;
+    const show = () => {
+      const last = el.lastElementChild;
+      if (!last || !el.querySelector(`.${styles.user}`)) return;
+      el.scrollTop +=
+        last.getBoundingClientRect().top - el.getBoundingClientRect().top - 12;
+    };
+    show();
+    const observer = new MutationObserver(show);
+    observer.observe(el, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [available, open]);
 
   if (!available) return null;
 
@@ -146,7 +164,7 @@ export default function ChatPanel() {
               ✕
             </button>
           </div>
-          <div className={styles.thread} aria-live="polite">
+          <div ref={log} className={styles.thread} aria-live="polite">
             {!messages.length &&
               SUGGESTIONS.map((question) => (
                 <button

@@ -40,6 +40,14 @@ describe("chat context", () => {
     expect(context).not.toContain(resume.basics.email);
     expect(context).not.toMatch(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
   });
+
+  it("offers public profile links for getting in touch", () => {
+    const context = buildContext();
+    for (const profile of resume.basics.profiles) {
+      expect(context).toContain(profile.url);
+    }
+    expect(context).toContain("/resume");
+  });
 });
 
 describe("chat endpoint", () => {

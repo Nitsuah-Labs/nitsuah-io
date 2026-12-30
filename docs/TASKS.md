@@ -22,8 +22,8 @@
   - Context: #519 migrated `src/wagmi.ts`, chain-id checks, explorer links and copy from Mumbai to Amoy, but the contracts (`0x94b40dDa4ACfDe42c7B334A60f25a0f86CE163d8`, `0xBbDF8C47BC3FF87aaC2396493C3F98a89C399163`) were only ever deployed to Mumbai, which is shut down — so the labs pages point at addresses with no contract on Amoy. Needs a funded Amoy wallet (a human step); `Nitsuah-Labs/deployer`'s `deploy/deploy.ts` deploys `RegisterPortal`/`Domains` and is the natural tool.
   - Acceptance Criteria: both contracts deployed to Amoy; `CONTRACT_ADDRESS` updated in `RegisterContentProduction.tsx` and `DomainsContentProduction.tsx`; labs Register/Domains flows work on-chain.
 
-- [ ] Turn on the "ask about me" chat panel (#741).
-  - Context: the panel and its Workers AI endpoint are built; it stays hidden until the Cloudflare Pages project has the `AI` and `CHAT_KV` bindings (a human step, see docs/API.md).
+- [x] Turn on the "ask about me" chat panel (#741).
+  - Context: the panel and its Workers AI endpoint are built; live since the Cloudflare Pages project got the `AI` and `CHAT_KV` bindings on 2026-12-30.
   - Acceptance Criteria: the panel appears on nitsuah.io and answers a question about a project from repo content.
 
 - [ ] Bento grid layout for Projects and Skills sections.

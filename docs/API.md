@@ -30,7 +30,7 @@ Covered by `src/__tests__/server-runtime.test.ts` (unit) and `tests/runtime.spec
 
 On Cloudflare Pages this is a Pages Function (`functions/api/chat.ts`, logic in `src/lib/chat/`). `GET` returns `{ "available": boolean }`; `POST` takes `{ "messages": [{ "role", "content" }] }` and returns `{ "reply" }` or `{ "error" }`. Server builds only answer `GET` with `available: false`. The model sees only repo content, with contact details left out.
 
-The chat button stays hidden until the Pages project has both bindings (dashboard: Settings, Bindings; redeploy afterwards):
+The production Pages project has both bindings, so the chat is live. A deployment without them hides the button (dashboard: Settings, Bindings; redeploy afterwards):
 
 | Binding | Type | Required |
 | --- | --- | --- |

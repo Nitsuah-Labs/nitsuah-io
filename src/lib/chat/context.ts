@@ -15,6 +15,10 @@ export function buildContext(): string {
       role: resume.basics.label,
       summary: resume.basics.summary,
     },
+    contactLinks: [
+      ...resume.basics.profiles.map((p) => ({ name: p.network, url: p.url })),
+      { name: "Resume page", url: "/resume" },
+    ],
     work: resume.work.map((job) => ({
       company: job.name,
       position: job.position,
@@ -56,7 +60,9 @@ export function systemPrompt(): string {
     "You answer visitors' questions about Austin J. Hardy and their work on nitsuah.io.",
     "Use only the CONTENT below. If it does not cover the question, say you don't know. Never guess or invent.",
     "Politely decline anything unrelated to Austin and their work.",
-    "Do not give contact details; point people to the contact links on the site.",
+    "Never give an email address or phone number. When asked how to get in touch, answer with Markdown links from contactLinks.",
+    "MCP means Model Context Protocol. Do not expand any other acronym unless CONTENT does.",
+    "When asked what was built with a technology, check projects, client demos and blog posts, and list every match.",
     "Keep answers short. Markdown is allowed.",
     `CONTENT: ${buildContext()}`,
   ].join("\n");
