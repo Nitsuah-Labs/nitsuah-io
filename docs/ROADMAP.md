@@ -25,7 +25,7 @@ Next Review: 2026-10-24
 - [ ] Upgrade to wagmi v4 / viem v3 when stable; update generated hooks.
 
 #### AI Chat (#741)
-- [ ] Turn on the chat panel: add the `AI` and `CHAT_KV` bindings in Cloudflare Pages (see [API.md](./API.md)).
+- [x] Turn on the chat panel: `AI` and `CHAT_KV` bindings in Cloudflare Pages (see [API.md](./API.md)).
 - [ ] Add streaming response support.
 
 #### Design Refresh

@@ -2,7 +2,7 @@
  * @jest-environment node
  */
 import resume from "../../../data/resume.json";
-import { buildContext } from "../context";
+import { buildContext, systemPrompt } from "../context";
 import { handleChat, LIMITS, type ChatEnv } from "../handler";
 
 function makeEnv(run = jest.fn().mockResolvedValue({ response: "Vigil is…" })) {
@@ -40,6 +40,29 @@ describe("chat context", () => {
     expect(context).not.toContain(resume.basics.email);
     expect(context).not.toMatch(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
   });
+
+  it("lists everything built with Next.js", () => {
+    const { builtWith } = JSON.parse(buildContext());
+    expect(builtWith["Next.js"]).toEqual(
+      expect.arrayContaining([
+        "Portfolio Site",
+        "Nitsuah Arcade",
+        "Storefront (client demo)",
+      ]),
+    );
+  });
+
+  it("tells the model how to turn down unrelated requests", () => {
+    expect(systemPrompt()).toContain("Sorry, I only cover Austin's work.");
+  });
+
+  it("offers public profile links for getting in touch", () => {
+    const context = buildContext();
+    for (const profile of resume.basics.profiles) {
+      expect(context).toContain(profile.url);
+    }
+    expect(context).toContain("/resume");
+  });
 });
 
 describe("chat endpoint", () => {
@@ -64,6 +87,17 @@ describe("chat endpoint", () => {
     expect(input.max_tokens).toBe(LIMITS.outputTokens);
     expect(input.messages[0].role).toBe("system");
     expect(input.messages[0].content).toContain("Vigil");
+  });
+
+  it("drops the 'according to the information' preamble", async () => {
+    const { env } = makeEnv(
+      jest.fn().mockResolvedValue({
+        response: "According to the provided information, they use Go.",
+      }),
+    );
+    await expect((await call(env)).json()).resolves.toEqual({
+      reply: "They use Go.",
+    });
   });
 
   it.each([
