@@ -217,7 +217,7 @@ const projects: Project[] = [
     demo: "https://arcade.nitsuah.io",
     github: "https://github.com/nitsuah/games",
     highlight: "Classic arcade games in the browser",
-    tags: ["games", "nextjs", "threejs"],
+    tags: ["games", "javascript", "canvas", "nextjs", "threejs"],
     category: "Apps",
     status: "active",
     featured: false,
