@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Chat panel: answers link to public profiles for contact and read MCP correctly, and the newest message scrolls into view. Live on nitsuah.io (#741).
+- Chat panel: answers link to public profiles for contact and read MCP correctly, the newest message scrolls into view, technology questions list every match and unrelated requests are turned down politely. The Arcade project entry now says Next.js and Three.js. Live on nitsuah.io (#741).
 
 - "Ask about me" chat panel backed by a Cloudflare Pages Function and Workers AI, hidden until the `AI` and `CHAT_KV` bindings exist. Replaces the placeholder bb-mcp `/api/chat` route (#741).
 

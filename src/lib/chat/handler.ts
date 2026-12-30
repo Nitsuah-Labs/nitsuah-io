@@ -44,6 +44,15 @@ interface Message {
 export type ChatError =
   "unavailable" | "bad_request" | "rate_limited" | "resting" | "failed";
 
+// The prompt asks for this too, but the small model still says it sometimes.
+const PREAMBLE =
+  /^(according to|based on) (the )?(provided |given )?(information|content|data)( provided)?,\s*/i;
+
+function tidy(reply: string): string {
+  const text = reply.trim().replace(PREAMBLE, "");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -140,7 +149,7 @@ export async function handleChat(
       },
       env.AI_GATEWAY_ID ? { gateway: { id: env.AI_GATEWAY_ID } } : undefined,
     );
-    const reply = result.response?.trim();
+    const reply = tidy(result.response ?? "");
     return reply
       ? json({ reply: reply.slice(0, LIMITS.replyChars) })
       : fail("failed", 502);
