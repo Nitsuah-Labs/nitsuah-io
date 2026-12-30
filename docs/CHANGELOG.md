@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Dependencies: minimatch 11.0.31, clearing a moderate denial-of-service advisory (GHSA-p9q2-3w37-w9wr).
+
 - "Ask about me" chat panel backed by a Cloudflare Pages Function and Workers AI, hidden until the `AI` and `CHAT_KV` bindings exist. Replaces the placeholder bb-mcp `/api/chat` route (#741).
 
 - GitHub Pages blog index: styles and scripts moved from `index.html` into `css/` and `js/` files, with no visible change (#659).
