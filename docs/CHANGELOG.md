@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- CI: added the shared SAST and secret scan workflow; GitHub Actions are pinned to commit SHAs.
+
 - Dependencies: ws 8.23.4, js-yaml 4.3.3 and glob 15, and eight wallet packages nothing imported (`@coinbase/wallet-sdk`, `@metamask/sdk`, `@x402/*`, `accounts`, `porto`) are removed, clearing all `npm audit` findings.
 - Chat panel: answers link to public profiles for contact and read MCP correctly, the newest message scrolls into view, technology questions list every match and unrelated requests are turned down politely. The Arcade project entry now says Next.js and Three.js. Live on nitsuah.io (#741).
 - Dependencies: minimatch 11.0.31, clearing a moderate denial-of-service advisory (GHSA-p9q2-3w37-w9wr).
