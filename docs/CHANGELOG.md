@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- CI: Dependabot waits 7 days before proposing a new npm, Docker or GitHub Actions release; security updates are not delayed.
 - CI: added the shared SAST and secret scan workflow; GitHub Actions are pinned to commit SHAs.
 
 - Dependencies: ws 8.23.4, js-yaml 4.3.3 and glob 15, and eight wallet packages nothing imported (`@coinbase/wallet-sdk`, `@metamask/sdk`, `@x402/*`, `accounts`, `porto`) are removed, clearing all `npm audit` findings.
